@@ -6,11 +6,11 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 import 'package:stitchfix/rating_widgets.dart';
 
-// Shows the full details of one booking (customer side). Updates live.
+// Customer view that shows the full details of one booking
 // The customer answers the quotation, pays, and sees receipts from here.
 class BookingDetailsPage extends StatelessWidget {
   final String bookingId;
-  final bool readOnly; // true when the admin only views the booking
+  final bool readOnly; 
 
   BookingDetailsPage({
     super.key,
@@ -25,7 +25,6 @@ class BookingDetailsPage extends StatelessWidget {
     return "-";
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget infoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -50,7 +49,6 @@ class BookingDetailsPage extends StatelessWidget {
     );
   }
 
-  // A white card with a colored icon + title header.
   Widget sectionCard({
     required IconData icon,
     required String title,
@@ -112,9 +110,7 @@ class BookingDetailsPage extends StatelessWidget {
     );
   }
 
-  // The customer can cancel before paying: while the request is pending,
-  // quoted, or waiting for the down payment (and not while a payment is
-  // waiting to be verified).
+  // The customer can cancel before paying: while the request is pending, quoted, or waiting for the down payment (and not while a payment is waiting to be verified).
   bool canCancel(Map<String, dynamic> data) {
     final String status = data["status"] ?? "pending";
     final String payStatus = data["paymentStatus"] ?? "unpaid";
@@ -262,7 +258,6 @@ class BookingDetailsPage extends StatelessWidget {
     }
   }
 
-  // ------------------------- NEXT STEP CARD -------------------------
   Widget stepCard(BuildContext context, Map<String, dynamic> data) {
     final String status = data["status"] ?? "pending";
     final String payStatus = data["paymentStatus"] ?? "unpaid";
@@ -293,8 +288,7 @@ class BookingDetailsPage extends StatelessWidget {
             "Waiting for the shop to review your request and send a quotation.";
         break;
       case "quoted":
-        info =
-          "The shop sent you a quotation. Check the price, completion time and policy below, then accept or decline it.";
+        info = "The shop sent you a quotation. Check the price, completion time and policy below, then accept or decline it.";
         buttons.add(primary("Accept Quotation", () => acceptQuote(context)));
         buttons.add(
           danger(
@@ -308,7 +302,7 @@ class BookingDetailsPage extends StatelessWidget {
           info = "Your down payment is waiting for the shop to verify it.";
         } else {
           info =
-            "Pay the down payment of ${formatPrice(data["downPayment"])} by GCash to confirm your request. Prefer cash? Pay it at the shop and the shop will record it.";
+              "Pay the down payment of ${formatPrice(data["downPayment"])} by GCash to confirm your request. Prefer cash? Pay it at the shop and the shop will record it.";
           buttons.add(
             primary(
               "Pay Down Payment",
@@ -333,7 +327,7 @@ class BookingDetailsPage extends StatelessWidget {
           info = "Your payment is waiting for the shop to verify it.";
         } else {
           info =
-            "Your item is ready for pickup. Pay the remaining balance of ${formatPrice(bookingBalance(data))} by GCash, or pay cash at the shop and the shop will record it.";
+              "Your item is ready for pickup. Pay the remaining balance of ${formatPrice(bookingBalance(data))} by GCash, or pay cash at the shop and the shop will record it.";
           buttons.add(
             primary(
               "Pay Balance",
@@ -369,7 +363,11 @@ class BookingDetailsPage extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.flag_outlined, size: 20, color: Colors.purple.shade700),
+              Icon(
+                Icons.flag_outlined,
+                size: 20,
+                color: Colors.purple.shade700,
+              ),
               const SizedBox(width: 8),
               Text(
                 "Next step",
@@ -512,7 +510,6 @@ class BookingDetailsPage extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // Shop + status
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -594,7 +591,6 @@ class BookingDetailsPage extends StatelessWidget {
                 const SizedBox(height: 14),
               ],
 
-              // Service
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(

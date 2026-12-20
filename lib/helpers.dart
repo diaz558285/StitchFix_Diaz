@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-// Shows the shop / photo from a URL, or a soft purple box when there is none.
+// Shows the shop or photo from a URL, or a soft purple box when there is none.
 // fullView: true lets the user tap the photo to see it full screen.
 class ShopImage extends StatelessWidget {
   final String? url;
@@ -85,7 +85,6 @@ String formatDate(DateTime d) {
   return "${months[d.month - 1]} ${d.day}, ${d.year}";
 }
 
-// Booking status -> text and color (used by the customer and the owner)
 String statusText(String status) {
   switch (status) {
     case "quoted":
@@ -167,7 +166,6 @@ String paymentTypeText(String type) =>
     type == "remaining_balance" ? "Remaining balance" : "Down payment";
 
 String paymentMethodText(String method) => method == "cash" ? "Cash" : "GCash";
-
 
 // Cancellation and refund rules, shown with every quotation.
 class PolicyNote extends StatelessWidget {
@@ -281,11 +279,8 @@ List<String> servicePhotos(Map<String, dynamic> data) {
   return single.isEmpty ? [] : [single];
 }
 
-// Lets a dialog be shown even after the screen that started it is gone
-// (used by Delete Account). It is set as the navigatorKey in main.dart.
 final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
-// Shared look of the message dialogs (design only).
 Future<void> _messageDialog(
   BuildContext context, {
   required IconData icon,
@@ -330,7 +325,6 @@ Future<void> _messageDialog(
   );
 }
 
-// Confirmation message shown as a dialog (used instead of a SnackBar).
 Future<void> showSuccessDialog(
   BuildContext context,
   String message, {
@@ -345,7 +339,6 @@ Future<void> showSuccessDialog(
   );
 }
 
-// Error message shown as a dialog (used instead of a SnackBar for errors).
 Future<void> showErrorDialog(
   BuildContext context,
   String message, {

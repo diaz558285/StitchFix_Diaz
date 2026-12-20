@@ -9,7 +9,7 @@ import 'package:stitchfix/customer/shop_details_page.dart';
 import 'package:stitchfix/customer/booking_details_page.dart';
 import 'package:stitchfix/customer/payment_history_page.dart';
 
-// Customer Dashboard with the bottom navigation: Home / Bookings / Profile
+// Customer Dashboard with the bottom navigation: Home, Bookings, and Profile
 class CustomerHomePage extends StatefulWidget {
   const CustomerHomePage({super.key});
 
@@ -22,7 +22,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
   final TextEditingController searchCtrl = TextEditingController();
   final List<String> filters = ["All", "Alterations", "Repairs"];
 
-  // accent colors used for the shop cards
   final List<MaterialColor> accents = [
     Colors.purple,
     Colors.pink,
@@ -35,7 +34,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
   String searchText = "";
   String selectedFilter = "All";
 
-  // filter chips of the Bookings tab
   final List<String> bookingFilters = [
     "All",
     "Active",
@@ -50,7 +48,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     super.dispose();
   }
 
-  // does a request with this status belong to the chosen filter chip?
   bool matchesBookingFilter(String status) {
     switch (bookingFilter) {
       case "Active":
@@ -64,7 +61,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget emptyState(IconData icon, String message) {
     return Center(
       child: Column(
@@ -88,7 +84,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     );
   }
 
-  // ------------------------- HOME TAB -------------------------
+  // home tab: search for shops and filter by category
   Widget homeTab() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,10 +183,9 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                 return const Center(child: CircularProgressIndicator());
               }
 
-              // filter by chip + search text
               final shops = snapshot.data!.docs.where((doc) {
                 final data = doc.data() as Map<String, dynamic>;
-                // shops of suspended owners are hidden from customers
+                // shops of deactivated owners are hidden from customers
                 if (data["suspended"] == true) return false;
                 final categories = List<String>.from(data["categories"] ?? []);
                 if (selectedFilter != "All" &&
@@ -353,8 +348,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     );
   }
 
-  // ------------------------- BOOKINGS TAB -------------------------
-
+  // bookings tab: view your service requests and their status
   Widget bookingsTab() {
     final uid = FirebaseAuth.instance.currentUser!.uid;
 
@@ -441,7 +435,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                 );
               }
 
-              // keep only the requests that match the chosen filter chip
               docs.removeWhere((doc) {
                 final data = doc.data() as Map<String, dynamic>;
                 return !matchesBookingFilter(
@@ -606,12 +599,11 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     );
   }
 
-  // ------------------------- PROFILE TAB -------------------------
+  // profile tab: view and edit your profile, log out
   Widget profileTab() {
     return const ProfileTab(roleLabel: "Customer");
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     Widget currentTab;

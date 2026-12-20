@@ -4,7 +4,7 @@ import 'package:stitchfix/customer/booking_details_page.dart';
 import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
-// Admin: every payment in the system (view only), with totals and a filter.
+// Admin's Payments Page: every payment in the system (view only) with totals and a filter
 // Only the shop owner can verify or reject a payment.
 class AdminPaymentsPage extends StatefulWidget {
   const AdminPaymentsPage({super.key});
@@ -48,7 +48,6 @@ class _AdminPaymentsPageState extends State<AdminPaymentsPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget summaryTile(
     IconData icon,
     String label,

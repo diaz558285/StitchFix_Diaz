@@ -8,8 +8,7 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
 // Owner: upload the business permit and a valid ID (front and back).
-// Once the shop is approved the documents are locked. The admin can ask
-// for updated documents (for example a renewed permit) and unlock them.
+// Once the shop is approved the documents are locked. The admin can ask for updated documents (for example a renewed permit) and unlock them.
 class BusinessDocumentsPage extends StatefulWidget {
   const BusinessDocumentsPage({super.key});
 
@@ -250,8 +249,6 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // A white card with a colored icon + title header.
   Widget card({
     required IconData icon,
     required String title,
@@ -318,10 +315,7 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
           ),
         ),
         const SizedBox(height: 2),
-        Text(
-          hint,
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-        ),
+        Text(hint, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
         const SizedBox(height: 8),
         GestureDetector(
           // locked: tapping a saved photo opens it full screen instead
@@ -397,7 +391,6 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
     );
   }
 
-  // the message at the top of the page
   Widget topNotice() {
     if (locked) {
       return Container(
@@ -498,7 +491,7 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
               children: [
                 topNotice(),
 
-                // ---------- business permit ----------
+                // business permit
                 card(
                   icon: Icons.description_outlined,
                   title: "Business Permit",
@@ -516,7 +509,9 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
                         return choiceChip(
                           t,
                           permitType == t,
-                          readOnly ? null : () => setState(() => permitType = t),
+                          readOnly
+                              ? null
+                              : () => setState(() => permitType = t),
                         );
                       }).toList(),
                     ),
@@ -552,7 +547,9 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
                     InputDecorator(
                       decoration: InputDecoration(
                         labelText: "Type of ID",
-                        errorText: idTypeError ? "Select the type of ID." : null,
+                        errorText: idTypeError
+                            ? "Select the type of ID."
+                            : null,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 4,
@@ -565,10 +562,8 @@ class _BusinessDocumentsPageState extends State<BusinessDocumentsPage> {
                           hint: const Text("Select ID type"),
                           items: idTypes
                               .map(
-                                (t) => DropdownMenuItem(
-                                  value: t,
-                                  child: Text(t),
-                                ),
+                                (t) =>
+                                    DropdownMenuItem(value: t, child: Text(t)),
                               )
                               .toList(),
                           onChanged: readOnly

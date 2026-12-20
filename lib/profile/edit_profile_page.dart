@@ -65,7 +65,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
     if (mounted) setState(() => loadingData = false);
   }
 
-  // errors are shown as a dialog
   void showMessage(String message) {
     if (!mounted) return;
     showErrorDialog(context, message);
@@ -122,8 +121,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // A white card with a colored icon + title header.
   Widget card({
     required IconData icon,
     required String title,
@@ -189,7 +186,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // photo
                     Container(
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       margin: const EdgeInsets.only(bottom: 14),
@@ -315,7 +311,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             FilteringTextInputFormatter.digitsOnly,
                             LengthLimitingTextInputFormatter(11),
                           ],
-                          // optional, but must be valid when filled in
                           validator: (v) => (v ?? "").trim().isEmpty
                               ? null
                               : Validators.phone(v),

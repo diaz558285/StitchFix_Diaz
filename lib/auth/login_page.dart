@@ -86,8 +86,10 @@ class _LoginPageState extends State<LoginPage> {
           ),
           title: Row(
             children: [
-              Icon(Icons.mark_email_unread_outlined,
-                  color: Colors.purple.shade700),
+              Icon(
+                Icons.mark_email_unread_outlined,
+                color: Colors.purple.shade700,
+              ),
               const SizedBox(width: 10),
               const Expanded(child: Text("Verify Your Email")),
             ],
@@ -139,7 +141,6 @@ class _LoginPageState extends State<LoginPage> {
     try {
       await auth.signInWithGoogle();
     } on NoAccountException {
-      // this page may already be replaced, so the app-wide navigator is used
       final ctx = appNavigatorKey.currentContext;
       if (ctx != null && ctx.mounted) {
         showErrorDialog(
@@ -248,7 +249,10 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ],
                     ),
-                    child: Image.asset("assets/stitchfix_logo.png", height: 130),
+                    child: Image.asset(
+                      "assets/stitchfix_logo.png",
+                      height: 130,
+                    ),
                   ),
                   const SizedBox(height: 24),
 
@@ -343,8 +347,9 @@ class _LoginPageState extends State<LoginPage> {
                           children: [
                             const Expanded(child: Divider()),
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
                               child: Text(
                                 "OR",
                                 style: TextStyle(color: Colors.grey.shade600),

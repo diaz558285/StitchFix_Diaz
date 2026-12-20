@@ -90,7 +90,6 @@ class _RequestFormPageState extends State<RequestFormPage> {
     }
   }
 
-  // errors are shown as a dialog
   void showMessage(String message) {
     if (!mounted) return;
     showErrorDialog(context, message);
@@ -146,7 +145,7 @@ class _RequestFormPageState extends State<RequestFormPage> {
     try {
       final user = FirebaseAuth.instance.currentUser!;
 
-      // 1. no second pending request for the same service at the same shop
+      //no second pending request for the same service at the same shop
       final mine = await firestore.getMyBookings(user.uid).first;
       final duplicate = mine.docs.any((d) {
         final b = d.data() as Map<String, dynamic>;
@@ -162,13 +161,13 @@ class _RequestFormPageState extends State<RequestFormPage> {
         return;
       }
 
-      // 2. upload the photo to Cloudinary (optional)
+      // 2. uploads the photo to Cloudinary (optional)
       String imageUrl = "";
       if (selectedImage != null) {
         imageUrl = await firestore.uploadImage(selectedImage!);
       }
 
-      // 3. save the booking in Firestore, linked to the selected shop
+      // 3. saves the booking in Firestore, linked to the selected shop
       await firestore.addBooking({
         "customerId": user.uid,
         "customerEmail": user.email ?? "",
@@ -230,8 +229,6 @@ class _RequestFormPageState extends State<RequestFormPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // A white card with a colored icon + title header.
   Widget formCard({
     required IconData icon,
     required String title,
@@ -287,7 +284,6 @@ class _RequestFormPageState extends State<RequestFormPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // shop + selected service + Change button
               Container(
                 padding: const EdgeInsets.all(14),
                 margin: const EdgeInsets.only(bottom: 14),
@@ -438,7 +434,6 @@ class _RequestFormPageState extends State<RequestFormPage> {
                 title: "Request Details",
                 color: Colors.purple,
                 children: [
-                  // Clothing type dropdown
                   InputDecorator(
                     decoration: InputDecoration(
                       labelText: "Clothing Type",
@@ -456,8 +451,7 @@ class _RequestFormPageState extends State<RequestFormPage> {
                         hint: const Text("Select clothing type"),
                         items: clothingTypes
                             .map(
-                              (t) =>
-                                  DropdownMenuItem(value: t, child: Text(t)),
+                              (t) => DropdownMenuItem(value: t, child: Text(t)),
                             )
                             .toList(),
                         onChanged: (value) => setState(() {

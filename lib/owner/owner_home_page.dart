@@ -12,7 +12,7 @@ import 'package:stitchfix/owner/business_documents_page.dart';
 import 'package:stitchfix/owner/owner_requests_page.dart';
 import 'package:stitchfix/owner/sales_report_page.dart';
 
-// Shop Owner Dashboard with the bottom navigation: Home / Requests / Profile
+// Shop Owner Dashboard with the bottom navigation: Home, Requests, and Profile
 class OwnerHomePage extends StatefulWidget {
   const OwnerHomePage({super.key});
 
@@ -29,12 +29,7 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
     showErrorDialog(context, message, title: "Not available yet");
   }
 
-  // ------------------------- SMALL WIDGETS -------------------------
-  Widget iconBubble(
-    IconData icon,
-    MaterialColor color, {
-    double size = 22,
-  }) {
+  Widget iconBubble(IconData icon, MaterialColor color, {double size = 22}) {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -68,7 +63,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
     );
   }
 
-  // Tapping a tile opens the matching page.
   Widget statTile(
     IconData icon,
     String label,
@@ -209,7 +203,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
     );
   }
 
-  // ------------------------- HOME TAB -------------------------
   Widget homeTab() {
     return StreamBuilder<DocumentSnapshot>(
       stream: service.getShop(uid),
@@ -251,7 +244,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // header
                 Row(
                   children: [
                     Image.asset("assets/stitchfix_logo.png", height: 40),
@@ -277,7 +269,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                 ),
                 const SizedBox(height: 14),
 
-                // Welcome banner + the owner's name
                 StreamBuilder<DocumentSnapshot>(
                   stream: service.getUser(uid),
                   builder: (context, userSnap) {
@@ -339,7 +330,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                 ),
                 const SizedBox(height: 14),
 
-                // shop photo at the top (tap to view it full screen)
                 if (shopExists)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
@@ -354,7 +344,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                     ),
                   ),
 
-                // Shop name card
                 if (shopExists)
                   Card(
                     elevation: 0,
@@ -446,7 +435,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                     },
                   ),
 
-                // shop status banners
                 if (!shopExists)
                   banner(
                     Colors.blue,
@@ -493,7 +481,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                     },
                   ),
 
-                // stats
                 Row(
                   children: [
                     Expanded(
@@ -555,7 +542,6 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
                 ),
                 const SizedBox(height: 24),
 
-                // quick actions
                 sectionHeader("Quick Actions"),
                 actionTile(Icons.settings, "Manage Services", () {
                   if (!shopExists) {
@@ -707,12 +693,11 @@ class _OwnerHomePageState extends State<OwnerHomePage> {
     );
   }
 
-  // ------------------------- PROFILE TAB -------------------------
+  // profile tab for the shop owner (shows their name, email, and phone number)
   Widget profileTab() {
     return const ProfileTab(roleLabel: "Shop Owner");
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     Widget currentTab;

@@ -45,7 +45,11 @@ Future<void> showReceipt(BuildContext context, Map<String, dynamic> p) {
           color: Colors.purple.shade50,
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.receipt_long, color: Colors.purple.shade700, size: 32),
+        child: Icon(
+          Icons.receipt_long,
+          color: Colors.purple.shade700,
+          size: 32,
+        ),
       ),
       title: const Text("Payment Receipt", textAlign: TextAlign.center),
       content: SingleChildScrollView(
@@ -53,7 +57,6 @@ Future<void> showReceipt(BuildContext context, Map<String, dynamic> p) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // amount highlight
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -66,7 +69,10 @@ Future<void> showReceipt(BuildContext context, Map<String, dynamic> p) {
                 children: [
                   Text(
                     "Amount paid",
-                    style: TextStyle(fontSize: 12, color: Colors.green.shade800),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.green.shade800,
+                    ),
                   ),
                   Text(
                     formatPrice(p["amount"]),
@@ -103,8 +109,7 @@ Future<void> showReceipt(BuildContext context, Map<String, dynamic> p) {
   );
 }
 
-// Customer: every payment made, newest first. Tap a verified payment for its
-// receipt, or any other payment to open its request.
+// Customer: every payment made, newest first. Tap a verified payment for its receipt, or any other payment to open its request
 class PaymentHistoryPage extends StatefulWidget {
   const PaymentHistoryPage({super.key});
 
@@ -180,7 +185,7 @@ class _PaymentHistoryPageState extends State<PaymentHistoryPage> {
             );
           }
 
-          // total of the verified payments (the filter does not change it)
+          // total of the verified payments 
           num paid = 0;
           for (final d in docs) {
             final p = d.data() as Map<String, dynamic>;
@@ -191,7 +196,6 @@ class _PaymentHistoryPageState extends State<PaymentHistoryPage> {
             }
           }
 
-          // the payments that match the chosen filter chip
           final shown = docs.where((d) {
             final p = d.data() as Map<String, dynamic>;
             final status = (p["status"] ?? "awaiting_verification").toString();
@@ -243,7 +247,6 @@ class _PaymentHistoryPageState extends State<PaymentHistoryPage> {
               ),
               const SizedBox(height: 12),
 
-              // filter chips
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -286,19 +289,21 @@ class _PaymentHistoryPageState extends State<PaymentHistoryPage> {
                   final p = d.data() as Map<String, dynamic>;
                   final String status = p["status"] ?? "awaiting_verification";
                   final created = p["createdAt"];
-                final bool refunded = p["refunded"] == true;
-                final Color color = refunded
-                    ? Colors.blueGrey
-                    : (status == "verified"
-                          ? Colors.green
-                          : (status == "rejected"
-                                ? Colors.red
-                                : Colors.orange));
-                final String label = refunded
-                    ? "Refunded"
-                    : (status == "verified"
-                          ? "Verified"
-                          : (status == "rejected" ? "Rejected" : "To verify"));
+                  final bool refunded = p["refunded"] == true;
+                  final Color color = refunded
+                      ? Colors.blueGrey
+                      : (status == "verified"
+                            ? Colors.green
+                            : (status == "rejected"
+                                  ? Colors.red
+                                  : Colors.orange));
+                  final String label = refunded
+                      ? "Refunded"
+                      : (status == "verified"
+                            ? "Verified"
+                            : (status == "rejected"
+                                  ? "Rejected"
+                                  : "To verify"));
 
                   return Card(
                     elevation: 0,

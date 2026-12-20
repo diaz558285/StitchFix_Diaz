@@ -8,8 +8,8 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
 // The customer pays the down payment or the remaining balance by GCash:
-// send the money, then enter the reference number (and a screenshot).
-// Cash is paid at the shop and recorded by the shop owner, not here.
+// send the money, then enter the reference number (and an optional screenshot of the transaction in gcash)
+// Cash is paid at the shop and recorded by the shop owner
 class PaymentPage extends StatefulWidget {
   final String bookingId;
   final Map<String, dynamic> booking;
@@ -171,8 +171,6 @@ class _PaymentPageState extends State<PaymentPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // a colored notice box with an icon
   Widget notice(String text, MaterialColor color, IconData icon) {
     return Container(
       padding: const EdgeInsets.all(14),

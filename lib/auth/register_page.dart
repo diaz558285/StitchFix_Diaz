@@ -24,7 +24,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool loading = false;
   bool obscurePassword = true;
   bool obscureConfirm = true;
-  String role = "customer"; // "customer" or "owner"
+  String role = "customer"; // "customer" or "owner" (customer is the default)
 
   @override
   void dispose() {
@@ -63,7 +63,7 @@ class _RegisterPageState extends State<RegisterPage> {
         "Verification email sent. Please check your inbox, then log in.",
         title: "Account created",
       );
-      if (mounted) Navigator.pop(context); // back to the Login page
+      if (mounted) Navigator.pop(context); 
     } on FirebaseAuthException catch (e) {
       if (mounted) {
         showErrorDialog(
@@ -79,7 +79,6 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget roleChip(String value, String label, IconData icon) {
     final bool selected = role == value;
     return ChoiceChip(

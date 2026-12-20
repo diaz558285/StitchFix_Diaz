@@ -13,7 +13,6 @@ class StarRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // round to the nearest half star
     final r = (rating * 2).round() / 2;
 
     return Row(
@@ -51,7 +50,10 @@ class ShopRatingSummary extends StatelessWidget {
         if (docs.isEmpty) {
           return Text(
             "No ratings yet",
-            style: TextStyle(fontSize: size * 0.75, color: Colors.grey.shade600),
+            style: TextStyle(
+              fontSize: size * 0.75,
+              color: Colors.grey.shade600,
+            ),
           );
         }
 
@@ -88,7 +90,6 @@ class ShopRatingSummary extends StatelessWidget {
   }
 }
 
-// Dialog where the customer rates a completed booking (or edits the review).
 Future<void> showReviewDialog(
   BuildContext context, {
   required String bookingId,

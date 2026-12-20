@@ -54,7 +54,6 @@ class _OwnerRequestsPageState extends State<OwnerRequestsPage> {
           ),
         ),
 
-        // search
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: TextField(
@@ -69,7 +68,6 @@ class _OwnerRequestsPageState extends State<OwnerRequestsPage> {
           ),
         ),
 
-        // status filter
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
           child: InputDecorator(
@@ -116,7 +114,6 @@ class _OwnerRequestsPageState extends State<OwnerRequestsPage> {
                   .toList();
               sortNewestFirst(docs);
 
-              // filter by status + search text
               final requests = docs.where((doc) {
                 final data = doc.data() as Map<String, dynamic>;
                 if (selectedStatus != "all" &&

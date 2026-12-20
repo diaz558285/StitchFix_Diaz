@@ -32,7 +32,6 @@ class ShopDetailsPage extends StatelessWidget {
     );
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget iconBubble(IconData icon, MaterialColor color) {
     return Container(
       padding: const EdgeInsets.all(7),
@@ -85,7 +84,6 @@ class ShopDetailsPage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
 
-          // name, rating, address, phone
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(

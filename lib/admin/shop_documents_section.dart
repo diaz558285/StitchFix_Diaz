@@ -5,10 +5,10 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
 // Admin: the permit and valid ID (front and back) uploaded by the shop owner.
-// For an approved shop the admin can ask the owner for updated documents.
+// For an approved shop, the admin can ask the owner for updated documents if there is a renewal or concern regarding the business permit.
 class ShopDocumentsSection extends StatelessWidget {
   final String shopId;
-  final String status; // the shop's status: pending, approved or rejected
+  final String status; // the shop's status(pending, approved or rejected)
 
   ShopDocumentsSection({
     super.key,
@@ -74,7 +74,7 @@ class ShopDocumentsSection extends StatelessWidget {
     );
   }
 
-  // Ask the owner for new documents (the reason is required).
+  // Asks the owner for new documents (the reason is required).
   Future<void> requestUpdate(BuildContext context) async {
     final reasonCtrl = TextEditingController();
     String? errorText;

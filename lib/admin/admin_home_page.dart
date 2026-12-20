@@ -10,7 +10,6 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 import 'package:stitchfix/profile/profile_tab.dart';
 
-// Admin Dashboard with the bottom navigation: Dashboard / Shops / Users / Profile
 class AdminHomePage extends StatefulWidget {
   const AdminHomePage({super.key});
 
@@ -46,8 +45,6 @@ class _AdminHomePageState extends State<AdminHomePage> {
     );
   }
 
-  // ------------------------- SMALL WIDGETS -------------------------
-  // white rounded card shape used by the tiles
   ShapeBorder cardShape() => RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(16),
     side: BorderSide(color: Colors.grey.shade200),
@@ -180,7 +177,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
     return role; // customer / admin
   }
 
-  // ------------------------- DASHBOARD TAB -------------------------
+  // Dashboard tab: stats, quick actions, recent activity
   Widget dashboardTab() {
     return StreamBuilder<QuerySnapshot>(
       stream: service.getAllShops(),
@@ -218,8 +215,8 @@ class _AdminHomePageState extends State<AdminHomePage> {
                   if ((data["status"] ?? "pending") == "pending") pending++;
                 }
 
-                // recent activities: new shops, new users, new bookings
-                // each one opens the matching page when tapped
+                // Recent activities: new shops, new users, new bookings
+                // Each one opens the matching page when tapped or clicked
                 final List<Map<String, dynamic>> activities = [];
                 for (final doc in shops) {
                   final data = doc.data() as Map<String, dynamic>;
@@ -276,7 +273,6 @@ class _AdminHomePageState extends State<AdminHomePage> {
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    // header
                     Row(
                       children: [
                         Image.asset("assets/stitchfix_logo.png", height: 40),
@@ -302,7 +298,6 @@ class _AdminHomePageState extends State<AdminHomePage> {
                     ),
                     const SizedBox(height: 14),
 
-                    // welcome banner + name
                     StreamBuilder<DocumentSnapshot>(
                       stream: service.getUser(uid),
                       builder: (context, snapshot) {
@@ -365,7 +360,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
                     ),
                     const SizedBox(height: 16),
 
-                    // stats (2 x 2) - tap a card to open its page
+                    // when a card is tapped, it opens the matching page (Shops, Users, Bookings, Payments)
                     Row(
                       children: [
                         Expanded(
@@ -415,7 +410,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
                     ),
                     const SizedBox(height: 12),
 
-                    // total of the verified payments - tap to see them all
+                    // total of the verified payments and taps to open the Payments page
                     StreamBuilder<QuerySnapshot>(
                       stream: service.getAllPayments(),
                       builder: (context, paySnap) {
@@ -556,7 +551,6 @@ class _AdminHomePageState extends State<AdminHomePage> {
                     ),
                     const SizedBox(height: 14),
 
-                    // recent activity
                     sectionHeader("Recent Activity"),
                     if (recent.isEmpty)
                       Card(
@@ -646,12 +640,11 @@ class _AdminHomePageState extends State<AdminHomePage> {
     );
   }
 
-  // ------------------------- PROFILE TAB -------------------------
+  // Profile tab: shows the admin's profile and allows editing it
   Widget profileTab() {
     return const ProfileTab(roleLabel: "Administrator");
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     Widget currentTab;

@@ -54,7 +54,7 @@ class _RoleRouterState extends State<RoleRouter> {
         final data = snapshot.data!.data() as Map<String, dynamic>;
         final role = data["role"] ?? "customer";
 
-        // accounts suspended by the admin cannot use the app
+        // accounts deactivated by the admin cannot use the app
         if (data["disabled"] == true) {
           return placeholder(
             "Account Deactivated",

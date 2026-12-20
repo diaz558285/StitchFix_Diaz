@@ -172,8 +172,6 @@ class _ServiceFormPageState extends State<ServiceFormPage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // A white card with a colored icon + title header.
   Widget card({
     required IconData icon,
     required String title,
@@ -303,8 +301,7 @@ class _ServiceFormPageState extends State<ServiceFormPage> {
                             height: 80,
                             fit: BoxFit.cover,
                           ),
-                          onRemove: () =>
-                              setState(() => newPhotos.removeAt(i)),
+                          onRemove: () => setState(() => newPhotos.removeAt(i)),
                         ),
                       if (photoCount < maxPhotos)
                         InkWell(
@@ -376,7 +373,8 @@ class _ServiceFormPageState extends State<ServiceFormPage> {
                         Validators.text(v, "Description", min: 10, max: 500),
                     decoration: const InputDecoration(
                       labelText: "Detailed Description",
-                      hintText: "What is included, materials, how it is done...",
+                      hintText:
+                          "What is included, materials, how it is done...",
                       alignLabelWithHint: true,
                     ),
                   ),

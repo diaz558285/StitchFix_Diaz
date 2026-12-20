@@ -33,7 +33,7 @@ class AuthService {
     });
   }
 
-  // Google sign-in only works for accounts that already registered.
+  // Google sign-in only works for accounts that already registered in the app
   Future<User?> signInWithGoogle() async {
     UserCredential result;
 

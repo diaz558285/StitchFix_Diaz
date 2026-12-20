@@ -4,7 +4,7 @@ import 'package:stitchfix/customer/booking_details_page.dart';
 import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
-// Admin: every booking in the system (view only), with a status filter.
+// Admin: every booking in the system (view only) with a status filter.
 class AdminBookingsPage extends StatefulWidget {
   const AdminBookingsPage({super.key});
 
@@ -32,7 +32,6 @@ class _AdminBookingsPageState extends State<AdminBookingsPage> {
 
   String filterLabel(String f) => f == "all" ? "All" : statusText(f);
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget pill(String text, Color color, {double fontSize = 12}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -108,7 +107,7 @@ class _AdminBookingsPageState extends State<AdminBookingsPage> {
             hint: "Search service, shop or customer",
             onChanged: (v) => setState(() => query = v.trim().toLowerCase()),
           ),
-          // status filter chips (scroll sideways on small phones)
+
           Container(
             color: Colors.transparent,
             child: SizedBox(

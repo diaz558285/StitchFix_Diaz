@@ -4,7 +4,7 @@ import 'package:stitchfix/admin/shop_documents_section.dart';
 import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
-// Shop status -> text and color (pending, approved, rejected)
+// Shop status: "pending", "approved" or "rejected" (admin side).
 String shopStatusLabel(String status) {
   if (status == "approved") return "Approved";
   if (status == "rejected") return "Rejected";
@@ -17,9 +17,9 @@ Color shopStatusColor(String status) {
   return Colors.orange;
 }
 
-// Approve / reject a shop. Rejecting needs a reason (the owner sees it),
-// and a shop with no services cannot be approved.
-// Used by the shops list and by the details page.
+// Approve or reject a shop. Rejecting needs a reason (the owner sees it),
+// a shop with no services cannot be approved
+// Used by the shops list and by the details page
 Future<void> changeShopStatus(
   BuildContext context,
   String shopId,
@@ -160,7 +160,6 @@ class AdminShopDetailsPage extends StatelessWidget {
     );
   }
 
-  // A white card with an icon + title header and the given content.
   Widget sectionCard({
     required IconData icon,
     required String title,

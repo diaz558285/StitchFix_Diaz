@@ -35,8 +35,7 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
     return "Customer";
   }
 
-  // ------------------------- ACTIONS -------------------------
-  // Deactivate / activate an account
+  // Deactivate or activate an account (the user can no longer log in). The admin cannot deactivate their own account.
   Future<void> setSuspended(
     String uid,
     String name,
@@ -61,7 +60,7 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
     }
   }
 
-  // Delete an admin's profile (their login stays in Firebase Authentication)
+  // Deleting an admin's profile, their login still stays in Firebase Authentication
   Future<void> deleteAdmin(String uid, String name) async {
     final confirm = await showDialog<bool>(
       context: context,
@@ -102,7 +101,6 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
   }
 
   // Creates a new admin account WITHOUT logging the current admin out.
-  // (A second Firebase app instance is used just for creating the login.)
   Future<void> createAdminAccount(
     String firstName,
     String middleName,
@@ -361,7 +359,9 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
         children: [
           Icon(icon, size: 18, color: Colors.purple.shade400),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: TextStyle(color: color))),
+          Expanded(
+            child: Text(text, style: TextStyle(color: color)),
+          ),
         ],
       ),
     );
@@ -394,7 +394,10 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
                 ),
               ),
               const SizedBox(height: 14),
-              dialogLine(Icons.email_outlined, "Email: ${data["email"] ?? "-"}"),
+              dialogLine(
+                Icons.email_outlined,
+                "Email: ${data["email"] ?? "-"}",
+              ),
               if ((data["phone"] ?? "").toString().isNotEmpty)
                 dialogLine(Icons.phone_outlined, "Phone: ${data["phone"]}"),
               dialogLine(Icons.badge_outlined, "Role: ${roleName(role)}"),
@@ -456,7 +459,6 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
     );
   }
 
-  // ------------------------- LIST OF ONE ROLE -------------------------
   Widget userList(List<QueryDocumentSnapshot> docs, String role) {
     final users = docs.where((doc) {
       final data = doc.data() as Map<String, dynamic>;
@@ -524,54 +526,53 @@ class _ManageUsersPageState extends State<ManageUsersPage> {
               ),
             ),
             child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 4,
-            ),
-            leading: ProfileAvatar(
-              url: (data["photoUrl"] ?? "").toString(),
-              radius: 22,
-            ),
-            title: Text(
-              name.isEmpty ? "(no name)" : name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Text(
-              data["email"] ?? "",
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            trailing: disabled
-                ? Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Text(
-                      "Deactivated",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 4,
+              ),
+              leading: ProfileAvatar(
+                url: (data["photoUrl"] ?? "").toString(),
+                radius: 22,
+              ),
+              title: Text(
+                name.isEmpty ? "(no name)" : name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                data["email"] ?? "",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: disabled
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                    ),
-                  )
-                : Icon(Icons.chevron_right, color: Colors.grey.shade400),
-            onTap: () => showUserDialog(doc.id, data),
-          ),
+                      decoration: BoxDecoration(
+                        color: Colors.red,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        "Deactivated",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    )
+                  : Icon(Icons.chevron_right, color: Colors.grey.shade400),
+              onTap: () => showUserDialog(doc.id, data),
+            ),
           ),
         );
       },
     );
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(

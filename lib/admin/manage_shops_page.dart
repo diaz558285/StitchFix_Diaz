@@ -5,7 +5,7 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 
 // Manage Shops: review the registered shops, approve or reject them.
-// (Shown as the "Shops" tab of the admin home page.)
+// Shown as the "Shops" tab of the admin home page.
 class ManageShopsPage extends StatefulWidget {
   final String initialFilter; // "all", "pending", "approved" or "rejected"
 
@@ -58,7 +58,6 @@ class _ManageShopsPageState extends State<ManageShopsPage> {
           ),
         ),
 
-        // status filter chips
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Wrap(

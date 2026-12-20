@@ -61,8 +61,7 @@ Future<String?> _askPassword(BuildContext context) {
                       );
                     } catch (e) {
                       setDialogState(
-                        () => info =
-                            "Could not send the reset email. Please try again later.",
+                        () => info = "Could not send the reset email. Please try again later.",
                       );
                     }
                   },
@@ -99,8 +98,7 @@ Future<String?> _askPassword(BuildContext context) {
   );
 }
 
-// Lets the logged-in customer or shop owner delete their own account.
-// role = "customer" or "owner"
+// Lets the logged-in customer or shop owner delete their own account if ever they registered with the wrong role. The account and all its data will be deleted.
 Future<void> deleteMyAccount(BuildContext context, String role) async {
   final user = FirebaseAuth.instance.currentUser;
   if (user == null) return;
@@ -246,7 +244,6 @@ Future<void> deleteMyAccount(BuildContext context, String role) async {
     await user.delete();
     await AuthService().signOut();
   } catch (e) {
-    // the screen may already be gone, so the app-wide navigator is used
     appNavigatorKey.currentState?.pop();
     final ctx = appNavigatorKey.currentContext;
     if (ctx != null && ctx.mounted) {
@@ -255,7 +252,7 @@ Future<void> deleteMyAccount(BuildContext context, String role) async {
     return;
   }
 
-  appNavigatorKey.currentState?.pop(); // close the "please wait" dialog
+  appNavigatorKey.currentState?.pop(); 
   final ctx = appNavigatorKey.currentContext;
   if (ctx != null && ctx.mounted) {
     await showSuccessDialog(

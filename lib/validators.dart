@@ -114,7 +114,6 @@ class Validators {
     return null;
   }
 
-  // Friendly text for the most common Firebase Auth errors
   static String authError(FirebaseAuthException e) {
     switch (e.code) {
       case "email-already-in-use":

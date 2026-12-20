@@ -17,7 +17,6 @@ class ServiceDetailsPage extends StatelessWidget {
     required this.service,
   });
 
-  // A white rounded card used for each block of information.
   Widget infoCard({required Widget child}) {
     return Container(
       width: double.infinity,
@@ -67,7 +66,6 @@ class ServiceDetailsPage extends StatelessWidget {
             ),
           ),
 
-          // name + price + time
           infoCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +112,6 @@ class ServiceDetailsPage extends StatelessWidget {
             ),
           ),
 
-          // about
           infoCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -174,7 +171,6 @@ class ServiceDetailsPage extends StatelessWidget {
           const SizedBox(height: 16),
         ],
       ),
-      // the button stays visible at the bottom, so nothing overlaps it
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,

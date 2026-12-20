@@ -3,14 +3,12 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloudinary_public/cloudinary_public.dart';
 
-
 // Thrown when a request or payment changed while the user was working on it
 // (for example, the customer cancelled while the owner typed a quotation).
 class RequestChangedException implements Exception {
   const RequestChangedException();
 }
 
-// Same idea as crud_service.dart from the Firebase activity.
 class FirestoreService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
@@ -20,7 +18,7 @@ class FirestoreService {
     cache: false,
   );
 
-  // ------------------------- USERS -------------------------
+  // user profile document (one per account)
   Stream<DocumentSnapshot> getUser(String uid) {
     return _db.collection("users").doc(uid).snapshots();
   }
@@ -39,7 +37,7 @@ class FirestoreService {
     await _db.collection("users").doc(uid).update(data);
   }
 
-  // ------------------------- SHOPS -------------------------
+  // shops
   // Only shops approved by the admin are shown to customers.
   Stream<QuerySnapshot> getShops() {
     return _db
@@ -104,7 +102,7 @@ class FirestoreService {
     }
   }
 
-  // ------------------------- SERVICES -------------------------
+  // services of one shop (the shop document id is the owner id)
   Stream<QuerySnapshot> getServices(String shopId) {
     return _db
         .collection("shops")
@@ -139,7 +137,7 @@ class FirestoreService {
         .delete();
   }
 
-  // ------------------------- BOOKINGS -------------------------
+  // bookings
   // Customer side: bookings made by one customer
   Stream<QuerySnapshot> getMyBookings(String customerId) {
     return _db
@@ -179,7 +177,7 @@ class FirestoreService {
     await _db.collection("bookings").doc(bookingId).update(data);
   }
 
-  // ------------------------- QUOTATION & PAYMENTS -------------------------
+  // quotation and payments
   // Owner: send the price quotation (total price + down payment).
   Future<void> sendQuote(
     String bookingId,
@@ -276,7 +274,7 @@ class FirestoreService {
     }
     await batch.commit();
   }
-  
+
   // payments of one booking, one shop, one customer, or all (admin)
   Stream<QuerySnapshot> getBookingPayments(String bookingId) {
     return _db
@@ -415,7 +413,7 @@ class FirestoreService {
     batch.update(bookRef, update);
     await batch.commit();
   }
-  
+
   // true when this GCash reference number was already used for a payment
   // (rejected payments do not count, so the customer can send it again)
   Future<bool> isReferenceUsed(String reference) async {
@@ -454,7 +452,7 @@ class FirestoreService {
     await batch.commit();
   }
 
-  // ------------------------- REVIEWS -------------------------
+  // reviews
   // One review per booking: the review document id is the booking id.
   Stream<DocumentSnapshot> getReview(String bookingId) {
     return _db.collection("reviews").doc(bookingId).snapshots();
@@ -482,7 +480,7 @@ class FirestoreService {
     await _db.collection("reviews").doc(bookingId).delete();
   }
 
-  // ------------------------- BUSINESS DOCUMENTS -------------------------
+  // business documents (permit, valid ID, etc.)
   // Permit + valid ID of a shop (kept apart from the public shop record).
   Stream<DocumentSnapshot> getShopDocuments(String shopId) {
     return _db.collection("shopDocuments").doc(shopId).snapshots();
@@ -521,7 +519,7 @@ class FirestoreService {
     return snap.docs.any((d) => d.id != shopId);
   }
 
-  // ------------------------- CLOUDINARY -------------------------
+  // cloudinary image upload
   // Upload a photo to Cloudinary and return its URL.
   Future<String> uploadImage(File file) async {
     final response = await _cloudinary.uploadFile(

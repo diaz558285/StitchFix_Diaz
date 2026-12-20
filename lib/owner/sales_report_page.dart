@@ -142,7 +142,7 @@ Future<Uint8List> _buildPdf({
   return doc.save();
 }
 
-// Owner: daily / weekly sales and a custom date range, with PDF download.
+// Owner: daily or weekly sales and a custom date range with PDF download and share.
 class SalesReportPage extends StatefulWidget {
   const SalesReportPage({super.key});
 
@@ -285,7 +285,6 @@ class _SalesReportPageState extends State<SalesReportPage> {
     if (mounted) setState(() => working = false);
   }
 
-  // ------------------------- SMALL WIDGETS -------------------------
   Widget sectionHeader(String text, Color color) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -403,7 +402,6 @@ class _SalesReportPageState extends State<SalesReportPage> {
     );
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<QuerySnapshot>(
@@ -506,7 +504,10 @@ class _SalesReportPageState extends State<SalesReportPage> {
                         children: [
                           const Text(
                             "Total sales in this range",
-                            style: TextStyle(fontSize: 12, color: Colors.white70),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.white70,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           FittedBox(
@@ -678,7 +679,6 @@ class _SalesReportPageState extends State<SalesReportPage> {
             ],
           ),
 
-          // the buttons stay at the bottom so nothing overlaps them
           bottomNavigationBar: Container(
             decoration: BoxDecoration(
               color: Colors.white,

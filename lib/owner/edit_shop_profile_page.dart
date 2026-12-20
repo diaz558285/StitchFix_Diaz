@@ -8,7 +8,7 @@ import 'package:stitchfix/firestore_service.dart';
 import 'package:stitchfix/helpers.dart';
 import 'package:stitchfix/validators.dart';
 
-// Create / update the owner's shop profile (name, address, contact, image).
+// Create or update the owner's shop profile (name, address, contact, image).
 class EditShopProfilePage extends StatefulWidget {
   const EditShopProfilePage({super.key});
 
@@ -150,7 +150,6 @@ class _EditShopProfilePageState extends State<EditShopProfilePage> {
         return;
       }
 
-      // upload the new shop image to Cloudinary (if one was picked)
       String imageUrl = existingImageUrl;
       if (newImage != null) {
         imageUrl = await service.uploadImage(newImage!);
@@ -180,8 +179,6 @@ class _EditShopProfilePageState extends State<EditShopProfilePage> {
     }
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
-  // A white card with a colored icon + title header.
   Widget card({
     required IconData icon,
     required String title,
@@ -366,7 +363,7 @@ class _EditShopProfilePageState extends State<EditShopProfilePage> {
                       ],
                     ),
 
-                    // GCash account (customers send the down payment here)
+                    // GCash account (customers send the down payment or balancehere)
                     card(
                       icon: Icons.account_balance_wallet_outlined,
                       title: "GCash Payment (optional)",
@@ -424,7 +421,6 @@ class _EditShopProfilePageState extends State<EditShopProfilePage> {
                       ],
                     ),
 
-                    // categories (used by the customer's filter chips)
                     card(
                       icon: Icons.content_cut,
                       title: "Services Offered",

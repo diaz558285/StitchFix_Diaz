@@ -13,7 +13,6 @@ class ProfileTab extends StatelessWidget {
 
   const ProfileTab({super.key, required this.roleLabel});
 
-  // one tappable row (design only)
   Widget actionRow({
     required IconData icon,
     required String label,
@@ -93,7 +92,6 @@ class ProfileTab extends StatelessWidget {
               ),
             ),
 
-            // profile card
             Container(
               padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
               decoration: BoxDecoration(

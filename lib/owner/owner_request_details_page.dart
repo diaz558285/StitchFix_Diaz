@@ -20,11 +20,10 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     return "-";
   }
 
-  // 150 -> "150", 62.5 -> "62.50"
+  // 150 -> "150", 62.5 -> "62.50" 
   String plain(num v) =>
       v == v.roundToDouble() ? "${v.toInt()}" : v.toStringAsFixed(2);
 
-  
   // the down payment is always 50% of the total, rounded to the centavo
   num halfOf(num total) => (total * 100 / 2).round() / 100;
 
@@ -59,7 +58,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     );
   }
 
-  // ------------------------- SMALL WIDGETS (design only) -------------------------
   Widget infoRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -84,7 +82,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     );
   }
 
-  // A white card with a colored icon + title header.
   Widget sectionCard({
     required IconData icon,
     required String title,
@@ -146,7 +143,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     );
   }
 
-  // ------------------------- DIALOGS -------------------------
   // Asks for a reason (at least 5 characters). Returns null when cancelled.
   Future<String?> askReason(
     BuildContext context, {
@@ -357,7 +353,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     }
   }
 
-  // ------------------------- ACTIONS -------------------------
   Future<void> rejectRequest(BuildContext context) async {
     final reason = await askReason(
       context,
@@ -404,7 +399,7 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     }
   }
 
-    // The customer paid cash at the shop: the owner records it here.
+  // The customer paid cash at the shop: the owner records it here.
   // type = "down_payment" or "remaining_balance"
   Future<void> recordCash(
     BuildContext context,
@@ -692,8 +687,7 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     final reason = await askReason(
       context,
       title: "Reject Payment?",
-      message:
-          "Tell the customer what is wrong (for example, the reference number does not match):",
+      message: "Tell the customer what is wrong (for example, the reference number does not match):",
       button: "Reject",
     );
     if (reason == null) return;
@@ -719,7 +713,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     }
   }
 
-  // ------------------------- NEXT STEP CARD -------------------------
   Widget nextStepCard(BuildContext context, Map<String, dynamic> data) {
     final String status = data["status"] ?? "pending";
     final bool quoted = hasQuote(data);
@@ -747,16 +740,14 @@ class OwnerRequestDetailsPage extends StatelessWidget {
 
     switch (status) {
       case "pending":
-        info =
-            "Review the request, then send a quotation with the final price and the down payment.";
+        info = "Review the request, then send a quotation with the final price and the down payment.";
         buttons.add(
           primary("Send Quotation", () => quoteDialog(context, data)),
         );
         buttons.add(danger("Reject Request", () => rejectRequest(context)));
         break;
       case "quoted":
-        info =
-            "Waiting for the customer to accept the quotation. Made a mistake? You can edit it until the customer accepts.";
+        info = "Waiting for the customer to accept the quotation. Made a mistake? You can edit it until the customer accepts.";
         buttons.add(
           primary("Edit Quotation", () => quoteDialog(context, data)),
         );
@@ -791,7 +782,9 @@ class OwnerRequestDetailsPage extends StatelessWidget {
         buttons.add(
           danger(
             "Cancel Request",
-            () => quoted ? cancelRequest(context, data) : cancelOldRequest(context),
+            () => quoted
+                ? cancelRequest(context, data)
+                : cancelOldRequest(context),
           ),
         );
         break;
@@ -810,14 +803,15 @@ class OwnerRequestDetailsPage extends StatelessWidget {
         buttons.add(
           danger(
             "Cancel Request",
-            () => quoted ? cancelRequest(context, data) : cancelOldRequest(context),
+            () => quoted
+                ? cancelRequest(context, data)
+                : cancelOldRequest(context),
           ),
         );
         break;
       case "in_progress":
         if (quoted) {
-          info =
-              "When the work is done, mark it ready so the customer can pay the balance.";
+          info = "When the work is done, mark it ready so the customer can pay the balance.";
           buttons.add(
             primary(
               "Ready for Pickup",
@@ -825,7 +819,9 @@ class OwnerRequestDetailsPage extends StatelessWidget {
                   moveTo(context, "ready", "The request is Ready for Pickup."),
             ),
           );
-          buttons.add(danger("Cancel Request", () => cancelRequest(context, data)));
+          buttons.add(
+            danger("Cancel Request", () => cancelRequest(context, data)),
+          );
         } else {
           info = "When the work is done, mark it as completed.";
           buttons.add(
@@ -859,7 +855,9 @@ class OwnerRequestDetailsPage extends StatelessWidget {
               () => recordCash(context, data, "remaining_balance"),
             ),
           );
-          buttons.add(danger("Cancel Request", () => cancelRequest(context, data)));
+          buttons.add(
+            danger("Cancel Request", () => cancelRequest(context, data)),
+          );
         }
         break;
       default:
@@ -878,7 +876,11 @@ class OwnerRequestDetailsPage extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.flag_outlined, size: 20, color: Colors.purple.shade700),
+              Icon(
+                Icons.flag_outlined,
+                size: 20,
+                color: Colors.purple.shade700,
+              ),
               const SizedBox(width: 8),
               Text(
                 "Next step",
@@ -897,7 +899,7 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     );
   }
 
-  // ------------------------- PAYMENTS -------------------------
+  // payment card for each payment sent by the customer (down payment or balance)
   Widget paymentCard(
     BuildContext context,
     String paymentId,
@@ -1027,7 +1029,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
     );
   }
 
-  // ------------------------- SCREEN -------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1064,7 +1065,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // status chips
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -1122,7 +1122,6 @@ class OwnerRequestDetailsPage extends StatelessWidget {
 
               nextStepCard(context, data),
 
-              // service
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.all(16),
