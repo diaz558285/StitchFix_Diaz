@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "693466217816",
+    "project_id": "stitchfix-ff5cc",
+    "storage_bucket": "stitchfix-ff5cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:693466217816:android:f6fb03048f54a39a15b92d",
+        "android_client_info": {
+          "package_name": "com.example.stitchfix"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "693466217816-bao71vjkgnoiee0id3qhdgf1t7itl9dk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxoKatf2QTLLgvAaM6o6VWh7gikBnQUCs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "693466217816-bao71vjkgnoiee0id3qhdgf1t7itl9dk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "693466217816-hpuhsod014eq7775uvvnu2uvti2cjm9a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.stitchfix"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
